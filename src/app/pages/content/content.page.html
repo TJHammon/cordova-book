@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Content</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ng-container *ngIf="page; else notFound">
+    <h2 *ngIf="page.chapterTitle">{{ page.chapterTitle }}</h2>
+
+    <p style="margin: 12px 0;">{{ page.text }}</p>
+
+    <img *ngIf="page.imageUrl"
+         [src]="page.imageUrl"
+         alt="content image"
+         style="width:100%;max-width:800px;display:block;margin:12px 0;" />
+
+    <p>Page {{ pageNumber }} of {{ pageCount }}</p>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="4">
+          <ion-button expand="block" [disabled]="!hasPrev()" (click)="goPrev()">Previous</ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button expand="block" routerLink="/toc">TOC</ion-button>
+        </ion-col>
+        <ion-col size="4">
+          <ion-button expand="block" [disabled]="!hasNext()" (click)="goNext()">Next</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ng-container>
+
+  <ng-template #notFound>
+    <p>Page not found.</p>
+    <ion-button routerLink="/toc">Back to TOC</ion-button>
+  </ng-template>
+</ion-content>

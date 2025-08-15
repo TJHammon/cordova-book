@@ -1,20 +1,15 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Book Cover</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+<ion-content class="ion-padding" (click)="goToToc()">
+  <h1 style="margin-top:16px;">My Placeholder Book</h1>
+  <img
+    src="https://picsum.photos/seed/cover/800/400"
+    alt="Cover image"
+    style="width:100%;max-width:800px;display:block;margin:16px 0;"
+  />
+  <p>Tap anywhere to open the Table of Contents.</p>
 </ion-content>
