@@ -1,0 +1,7 @@
+{
+  "name": "cordova-book",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
